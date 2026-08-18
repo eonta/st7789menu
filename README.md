@@ -1,4 +1,4 @@
-# menulib
+# st7789menu
 
 A small, dependency-light menu library for CircuitPython, built for `displayio`-based
 displays (tested on ST7789). Supports multi-column/multi-row grid menus, debounced
@@ -12,10 +12,10 @@ button input with hold-to-repeat, and per-item callbacks.
 
 ## Install
 
-Copy `menulib.py` into the `lib/` folder on your `CIRCUITPY` drive.
+Copy `st7789menu.py` into the `lib/` folder on your `CIRCUITPY` drive.
 
 ```python
-from menulib import Menu, MenuItem, Button
+from st7789menu import Menu, MenuItem, Button
 ```
 
 ## Quick start
@@ -23,7 +23,7 @@ from menulib import Menu, MenuItem, Button
 ```python
 import board
 import displayio
-import menulib
+import st7789menu
 
 def turn_on_led():
     print("LED on!")
@@ -35,14 +35,14 @@ rows = [
     [("Item 3", turn_on_led)],
 ]
 
-btn_up     = menulib.Button(board.GP13)
-btn_down   = menulib.Button(board.GP11)
-btn_left   = menulib.Button(board.GP10)
-btn_right  = menulib.Button(board.GP9)
-btn_select = menulib.Button(board.GP12)
+btn_up     = st7789menu.Button(board.GP13)
+btn_down   = st7789menu.Button(board.GP11)
+btn_left   = st7789menu.Button(board.GP10)
+btn_right  = st7789menu.Button(board.GP9)
+btn_select = st7789menu.Button(board.GP12)
 
 group = displayio.Group()
-menu = menulib.Menu(
+menu = st7789menu.Menu(
     rows, group,
     width=display.width, height=display.height,
     btn_up=btn_up, btn_down=btn_down,
